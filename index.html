@@ -29,7 +29,7 @@
   "url": "https://sxres.dev/",
   "name": "Dragos Sorescu",
   "dateCreated": "2026-10-28T00:00:00Z",
-  "dateModified": "2026-11-16T20:17:35Z",
+  "dateModified": "2026-12-17T05:35:00Z",
   "mainEntity": {
     "@type": "Person",
     "@id": "https://sxres.dev/#person",
@@ -67,8 +67,8 @@
   <div class="pg left"><div class="body big"><h1 id="name" tabindex="-1">Dragos Sorescu</h1><p class="sub">AI Researcher</p>
 <p>Hello, thanks so much for visiting and welcome to my portfolio site! I’m Dragos Sorescu, a research assistant at Durham College’s AI Hub and an undergraduate student in Ontario, Canada studying machine learning and deep learning. Every day I’m trying to further my knowledge, explore new ideas, and build practical systems. This book collects my experience, education, and projects.</p>
 <h2 class="toc-heading">Background</h2><ol class="toc"><li><a href="#about"><span>About me</span><i aria-hidden="true"></i><b>iv</b></a></li><li><a href="#experience"><span>Experience</span><i aria-hidden="true"></i><b>vi</b></a></li><li><a href="#education"><span>Education</span><i aria-hidden="true"></i><b>viii</b></a></li><li><a href="#technologies"><span>Technologies</span><i aria-hidden="true"></i><b>x</b></a></li></ol>
-<h2 class="toc-heading">Projects</h2><ol class="toc"><li><a href="#financial-news-agent"><span>Financial News Agent</span><i aria-hidden="true"></i><b>xii</b></a></li><li><a href="#vision-transformer-research"><span>Vision Transformer Research</span><i aria-hidden="true"></i><b>xiv</b></a></li><li><a href="#temperature-modelling"><span>Temperature Modelling</span><i aria-hidden="true"></i><b>xvi</b></a></li><li><a href="#lotwatch"><span>LotWatch</span><i aria-hidden="true"></i><b>xviii</b></a></li></ol>
-<p class="links"><a href="mailto:sorescudragos847@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/dragos-sorescu" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Sxres" target="_blank" rel="noopener">GitHub</a> · <a href="Dragos_Sorescu_Resume.pdf" target="_blank" rel="noopener">Resume</a></p></div><span class="num">ii</span></div>
+<h2 class="toc-heading">Projects</h2><ol class="toc"><li><a href="#auto-checkout"><span>Auto-Checkout</span><i aria-hidden="true"></i><b>xii</b></a></li><li><a href="#bmo-inkling"><span>BMO-Inkling</span><i aria-hidden="true"></i><b>xiv</b></a></li><li><a href="#financial-news-agent"><span>Financial News Agent</span><i aria-hidden="true"></i><b>xvi</b></a></li><li><a href="#vision-transformer-research"><span>Vision Transformer Research</span><i aria-hidden="true"></i><b>xviii</b></a></li><li><a href="#temperature-modelling"><span>Temperature Modelling</span><i aria-hidden="true"></i><b>xx</b></a></li><li><a href="#lotwatch"><span>LotWatch</span><i aria-hidden="true"></i><b>xxii</b></a></li></ol>
+<p class="links"><a href="mailto:sorescudragos847@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/dragos-sorescu" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Sxres" target="_blank" rel="noopener">GitHub</a> · <a href="Dragos_Sorescu_Plain_Resume.pdf" target="_blank" rel="noopener">Resume</a></p></div><span class="num">ii</span></div>
   <div class="pg right"><div class="body illustration"></div><span class="num">iii</span></div>
   <footer class="credit">Inspired by <i>How Things Work</i> by Roger Jean</footer>
 </section>
@@ -102,12 +102,32 @@
 </section>
 <section class="book spread inner" id="technologies" aria-labelledby="technologies-title">
   <div class="pg left"><div class="body"><h2 id="technologies-title" tabindex="-1">Technologies</h2><p class="sub">What I work with</p>
-<p><b>Languages and tools:</b> Python, C++, SQL, TypeScript, Git, Linux, Docker.</p>
+<p><b>Languages and tools:</b> Python, C++, SQL, TypeScript, Git, Linux, Docker, Terraform.</p>
 <p><b>ML and data:</b> PyTorch, TensorFlow, Scikit-learn, XGBoost, OpenCV, Pandas, NumPy, Matplotlib, Seaborn.</p>
-<p><b>LLMs and testing:</b> Claude API, Amazon Bedrock (Knowledge Bases), LangChain, Ragas, Pytest, Locust.</p>
-<p><b>Web and cloud:</b> FastAPI, SvelteKit, Supabase, Streamlit, AWS (EC2, S3, Lambda, API Gateway), GCP (Cloud Run).</p>
+<p><b>LLMs and testing:</b> Claude API, Amazon Bedrock (Knowledge Bases), LangChain, LangGraph, Ragas, Pytest, Locust.</p>
+<p><b>Web and cloud:</b> FastAPI, SvelteKit, Supabase, Streamlit, AWS (EC2, S3, Lambda, API Gateway, ECR), GCP (Cloud Run, Artifact Registry, Compute Engine).</p>
 <a class="back" href="#contents">Back to contents</a></div><span class="num">x</span></div>
   <div class="pg right"><div class="body illustration"></div><span class="num">xi</span></div>
+  <footer class="credit">Inspired by <i>How Things Work</i> by Roger Jean</footer>
+</section>
+<section class="book spread inner" id="auto-checkout" aria-labelledby="auto-checkout-title">
+  <div class="pg left"><div class="body"><h2 id="auto-checkout-title" tabindex="-1">Auto-Checkout</h2><p class="sub">Python, Svelte, FastAPI, YOLO11-s, Docker, Terraform, GCP</p>
+<p>Auto-Checkout is a real-time computer vision web app that turns a camera feed into an automated register. As items are scanned, a YOLO11-s vision model detects what’s in frame and totals purchases live.</p>
+<p>I owned the FastAPI backend and built roughly 95% of the Svelte frontend, wiring everything around a teammate’s trained detection model so inference and cart updates stay smooth.</p>
+<p>To make the app easy to ship and reproduce, I containerized the services with Docker and automated cloud deployment on Google Cloud Platform using Terraform.</p>
+<p><a href="https://github.com/Sxres/Auto-Checkout" target="_blank" rel="noopener">View the code on GitHub</a></p>
+<a class="back" href="#contents">Back to contents</a></div><span class="num">xii</span></div>
+  <div class="pg right"><div class="body illustration"></div><span class="num">xiii</span></div>
+  <footer class="credit">Inspired by <i>How Things Work</i> by Roger Jean</footer>
+</section>
+<section class="book spread inner" id="bmo-inkling" aria-labelledby="bmo-inkling-title">
+  <div class="pg left"><div class="body"><h2 id="bmo-inkling-title" tabindex="-1">BMO-Inkling</h2><p class="sub">Python, inkling-2-base, SFT LoRA, DPO</p>
+<p>I wanted to see how closely an open-source language model could capture a specific fictional voice. Starting from inkling-2-base, I fine-tuned the model with SFT LoRA and DPO so it chats in character as BMO from Adventure Time.</p>
+<p>To test how well the personality held up in real conversations, I built an interactive web frontend where you can chat directly with the model and evaluate character accuracy.</p>
+<p>I also documented the results with demo clips and chat screenshots in the repository README to show how the alignment comes through in practice.</p>
+<p><a href="https://github.com/Sxres/bmo-inkling" target="_blank" rel="noopener">View the code on GitHub</a></p>
+<a class="back" href="#contents">Back to contents</a></div><span class="num">xiv</span></div>
+  <div class="pg right"><div class="body illustration"></div><span class="num">xv</span></div>
   <footer class="credit">Inspired by <i>How Things Work</i> by Roger Jean</footer>
 </section>
 <section class="book spread inner" id="financial-news-agent" aria-labelledby="financial-news-agent-title">
@@ -115,8 +135,8 @@
 <p>I wanted to see how far I could push Claude’s tool-calling capabilities to build a real-time financial analyst. The agent breaks down complex user queries, autonomously decides which tools to trigger (fetching live stock quotes, market news, company financials, or insider trades), and synthesizes everything into a clear, cited answer.</p>
 <p>To make it feel super responsive, I built a SvelteKit frontend that streams the response live and visualizes tool-call progress as it happens. The FastAPI backend handles the heavy lifting, locked down with Supabase JWT auth, row-level security, per-IP rate limits, and input sanitization.</p>
 <p><a href="https://github.com/Sxres/FunnyMarketNewsLetter" target="_blank" rel="noopener">View the code on GitHub</a></p>
-<a class="back" href="#contents">Back to contents</a></div><span class="num">xii</span></div>
-  <div class="pg right"><div class="body illustration"></div><span class="num">xiii</span></div>
+<a class="back" href="#contents">Back to contents</a></div><span class="num">xvi</span></div>
+  <div class="pg right"><div class="body illustration"></div><span class="num">xvii</span></div>
   <footer class="credit">Inspired by <i>How Things Work</i> by Roger Jean</footer>
 </section>
 <section class="book spread inner" id="vision-transformer-research" aria-labelledby="vision-transformer-research-title">
@@ -125,8 +145,8 @@
 <p>Garbage in means garbage out, so we curated and cleaned the noisy MRA-MIDAS dataset from 3,000 cases down to 906 quality-controlled samples, building reproducible preprocessing and augmentation pipelines from scratch.</p>
 <p>Through ablation studies, targeted layer-freezing, and building ensembles, we pushed the top configuration to ~92% sensitivity at a clinically relevant threshold.</p>
 <p><a href="https://github.com/Sxres/SkinCancerImageClassificationResearch" target="_blank" rel="noopener">View the code on GitHub</a></p>
-<a class="back" href="#contents">Back to contents</a></div><span class="num">xiv</span></div>
-  <div class="pg right"><div class="body illustration"></div><span class="num">xv</span></div>
+<a class="back" href="#contents">Back to contents</a></div><span class="num">xviii</span></div>
+  <div class="pg right"><div class="body illustration"></div><span class="num">xix</span></div>
   <footer class="credit">Inspired by <i>How Things Work</i> by Roger Jean</footer>
 </section>
 <section class="book spread inner" id="temperature-modelling" aria-labelledby="temperature-modelling-title">
@@ -134,8 +154,8 @@
 <p>I built this to take tabular machine learning all the way from raw weather history into a deployed, production-ready microservice. Using XGBoost with regularization and 10-fold randomized search tuning to keep it from overfitting, the model hit an R² of 0.991 and MAE of 0.71.</p>
 <p>To turn it into something anyone could easily query, I wrapped the inference pipeline in a Dockerized FastAPI service on Google Cloud Run and built a clean Streamlit interface for on-demand predictions.</p>
 <p><a href="https://github.com/Sxres/temperature_predictor_app" target="_blank" rel="noopener">View the code on GitHub</a></p>
-<a class="back" href="#contents">Back to contents</a></div><span class="num">xvi</span></div>
-  <div class="pg right"><div class="body illustration"></div><span class="num">xvii</span></div>
+<a class="back" href="#contents">Back to contents</a></div><span class="num">xx</span></div>
+  <div class="pg right"><div class="body illustration"></div><span class="num">xxi</span></div>
   <footer class="credit">Inspired by <i>How Things Work</i> by Roger Jean</footer>
 </section>
 <section class="book spread inner" id="lotwatch" aria-labelledby="lotwatch-title">
@@ -143,8 +163,8 @@
 <p>LotWatch is a real-time computer vision system that monitors parking lot footage to figure out which spaces are taken versus empty, frame by frame. It renders an annotated video stream complete with live green/red overlays and an occupancy counter.</p>
 <p>Instead of throwing a heavy deep net at the problem, I wanted an efficient classical CV approach: each space is a hand-drawn polygon combining MOG2 background subtraction with Laplacian edge-texture filtering, leveraging the fact that cars pack far more high-frequency edges than asphalt. Adjustable thresholds keep it accurate even with solid-color cars or shifting daylight.</p>
 <p><a href="https://github.com/Sxres/LotWatch" target="_blank" rel="noopener">View the code on GitHub</a></p>
-<a class="back" href="#contents">Back to contents</a></div><span class="num">xviii</span></div>
-  <div class="pg right"><div class="body illustration"></div><span class="num">xix</span></div>
+<a class="back" href="#contents">Back to contents</a></div><span class="num">xxii</span></div>
+  <div class="pg right"><div class="body illustration"></div><span class="num">xxiii</span></div>
   <footer class="credit">Inspired by <i>How Things Work</i> by Roger Jean</footer>
 </section>
 </main>
