@@ -13,4 +13,4 @@ Select a chapter from the contents to open it. Use the left and right arrow keys
 
 All chapter text is included in the initial HTML and remains readable without JavaScript. JavaScript adds the book transitions and illustrations.
 
-The book design is inspired by *How Things Work* by Roger Jean.
+The book design is inspired by *How Things Work* by Roger Jean Segalat.

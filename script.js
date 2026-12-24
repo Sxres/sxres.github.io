@@ -29,19 +29,18 @@ const homeDiagram=()=>{
   return `<svg viewBox="0 14 420 430" role="img" aria-label="3D loss surface with a path of gradient descent steps">${g}</svg>`;
 };
 
-const sc=(cx,by,w,h,n,r)=>{let g=B(cx-w/2,by-h,w,h,'f-i')+`<polygon points="${cx-w/2-5},${by-h} ${cx},${by-h-r} ${cx+w/2+5},${by-h}" class="f-r"/>`+B(cx-6,by-16,12,16,'f-p');for(let i=1;i<=n;i++)g+=B(cx-w/2+i*w/(n+1)-5,by-h+10,10,12,'f-p');return g};
-const slab=(y,s,c)=>B(60,y,300,60,c)+T(210,y+36,s,'lw');
+const PL=(d,w,c='',o='')=>`<path d="${d}" fill="none" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${c?`class="${c}"`:'style="stroke:var(--paper)"'} ${o}/>`;
 const diagrams={
   about:()=>{
     const hd=(t,x,y,r,s,rt)=>{
       const c=rt?'f-r':'f-p',bc='fill="rgba(0,0,0,0.55)"',ic='fill="rgba(0,0,0,0.28)"',sc='stroke="rgba(0,0,0,0.35)"';
       let b='';
       if(t===0)b=`<path d="M-15,1C-15,-9 15,-9 15,1C16,11 9,14 0,14C-9,14 -16,11 -15,1Z" class="${c}"/><path d="M-11,-1C-11,-6 11,-6 11,-1C9,3 -9,3 -11,-1Z" ${ic}/><circle cx="0" cy="6" r="2.2" ${bc}/>`;
-      else if(t===1)b=`<path d="M-14,-2C-14,-6 14,-6 14,-2C15,4 10,6 0,6C-10,6 -15,4 -14,-2Z" class="${c}"/><path d="M-11,-2L11,-2" stroke-width="1.8" fill="none" ${sc}/><circle cx="0" cy="2" r="1.8" ${bc}/>`;
+      else if(t===1)b=`<path d="M-14,-2C-14,-6 14,-6 14,-2C15,4 10,6 0,6C-10,6 -15,4 -14,-2Z" class="${c}"/><path d="M-10,-2.5L10,-2.5" stroke-width="1.6" fill="none" ${sc}/><circle cx="0" cy="2.5" r="1.7" ${bc}/>`;
       else if(t===2)b=`<path d="M-17,2C-18,-11 18,-11 17,2C15,13 -15,13 -17,2Z" class="${c}"/><path d="M-11,-4C-7,-8 7,-8 11,-4" stroke-width="1.6" fill="none" ${sc}/><circle cx="0" cy="3.5" r="2.2" ${bc}/>`;
-      else if(t===3)b=`<path d="M-6,-14C2,-14 7,-10 6,-3C5,2 7,8 4,14C-3,14 -6,10 -5,2C-5,-4 -8,-10 -6,-14Z" class="${c}"/><path d="M-2,-8C1,-4 1,4 -1,8" stroke-width="1.6" fill="none" ${sc}/><circle cx="0" cy="0" r="2" ${bc}/>`;
+      else if(t===3)b=`<path d="M-6,-14C2,-14 7,-10 6,-3C5,2 7,8 4,14C-3,14 -6,10 -5,2C-5,-4 -8,-10 -6,-14Z" class="${c}"/><path d="M-2,-10C0,-7.5 .8,-4.5 .6,-1" stroke-width="1.6" fill="none" ${sc}/><circle cx=".4" cy="6" r="2" ${bc}/>`;
       else if(t===4)b=`<path d="M-14,1C-14,-8 14,-8 14,2C13,11 -13,11 -14,1Z" class="${c}"/><circle cx="-4.5" cy="-0.5" r="3.2" ${bc}/><circle cx="4.5" cy="-0.5" r="3.2" ${bc}/><circle cx="0" cy="6" r="1.8" ${bc}/>`;
-      else if(t===5)b=`<path d="M-8,-1L0,-6L8,-1L6,4L-6,4Z" class="${c}"/><path d="M-5,-1L5,-1" stroke-width="1.4" fill="none" ${sc}/><circle cx="0" cy="1" r="1.5" ${bc}/>`;
+      else if(t===5)b=`<path d="M-8,-1L0,-6L8,-1L6,4L-6,4Z" class="${c}"/><path d="M-3.6,-2L3.6,-2" stroke-width="1.1" fill="none" ${sc}/><circle cx="0" cy="1.5" r="1.3" ${bc}/>`;
       else b=`<path d="M-22,0C-22,-11 22,-11 22,0C23,13 14,16 0,16C-14,16 -23,13 -22,0Z" class="${c}"/><path d="M-17,-2C-17,-8 17,-8 17,-2C13,4 -13,4 -17,-2Z" ${ic}/><circle cx="-7" cy="7" r="2.2" ${bc}/><circle cx="7" cy="7" r="2.2" ${bc}/>`;
       return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"${rt?'':' opacity=".55"'}>${b}</g>`;
     };
@@ -55,26 +54,34 @@ const diagrams={
   },
   experience:()=>{const bar=(y,l,w,c)=>T(40,y,l,'','start')+B(40,y+12,w,30,c);
     return T(210,36,'one parallel call replaces three in a row','lr')+bar(120,'median latency, before: 3.8 s',340,'f-i')+B(150,132,4,30,'f-p')+B(262,132,4,30,'f-p')+['97','210','323'].map(x=>T(x,152,'classifier','lw')).join('')+bar(210,'after: 0.14 s',13,'f-r')+bar(310,'worst case, before: 7.9 s',340,'f-i')+bar(400,'after: 0.32 s',14,'f-r')+T(210,488,'about 29x faster at the median,')+T(210,512,'with 93.9% recall kept across 6 intents')},
-  education:()=>{let g=T(210,36,'every stop was a lesson','lr')+`<path d="M95 508C190 530 340 490 310 358C250 400 40 370 50 290S120 235 130 205" fill="none" class="s-r" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 10"/>`;
-    g+=sc(95,500,72,42,2,22)+`<line x1="95" y1="436" x2="95" y2="418" class="s-i" stroke-width="2"/><polygon points="95,418 109,423 95,428" class="f-i"/>`+T(95,404,'elementary school');
-    g+=sc(310,350,110,62,4,10)+`<circle cx="310" cy="263" r="11" class="f-p s-i" stroke-width="3"/><path d="M310 257V263H315" class="s-i" fill="none" stroke-width="2"/>`+T(310,240,'high school');
-    g+=sc(130,185,140,66,0,30)+B(52,185,156,5,'f-i')+B(46,190,168,5,'f-i')+T(130,76,'college');
-    [1,2,3,4].forEach(i=>g+=B(60+i*28-4,129,8,48,'f-p'));
-    g+=`<polygon points="276,208 310,140 326,153 352,75 388,136 402,123 414,208" class="f-i"/><polygon points="352,75 365,96 358,92 353,100 346,93 344,96" class="f-p"/>`;
-    g+=`<g opacity=".6"><path d="M130 207C150 235 250 238 282 206L398 186L312 161L380 138L352 107L352 80" fill="none" class="s-r" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 10"/></g><line x1="352" y1="75" x2="352" y2="51" class="s-i" stroke-width="2"/><polygon points="352,51 368,57 352,63" class="f-r"/>`;
-    return g+`<circle cx="130" cy="207" r="6" class="f-r"/>`+T(172,211,'you are here','lr','start')},
-  technologies:()=>T(210,36,'a stack, built from the ground up','lr')+[['web & cloud','f-i'],['llms & testing','f-r'],['ml & data','f-i'],['languages & tools','f-r']].map(([s,c],i)=>slab(90+i*84,s,c)).join(''),
+  education:()=>{
+    const P=[[3,60],[5,160],[4,260],[1,360]].map(([n,x])=>Array.from({length:n},(_,i)=>[x,270+(i-(n-1)/2)*72])),path=[P[0][1],P[1][1],P[2][2],P[3][0]];
+    const dot=([x,y],c,r=17)=>`<circle cx="${x}" cy="${y}" r="${r}" class="${c}"/>`;
+    let g=T(210,36,'every layer learns from the one before','lr');
+    for(let k=0;k<3;k++)P[k].forEach(a=>P[k+1].forEach(b=>g+=PL(`M${a}L${b}`,1.3,'s-i','stroke-opacity=".5"')));
+    g+=PL('M'+path.join('L'),5,'s-r')+P.flat().map(p=>path.includes(p)?dot(p,'f-r',p===P[3][0]?30:17):dot(p,'f-i')).join('')+T(360,275,'B.Sc.','lw');
+    return g+T(60,484,'elementary')+T(160,484,'high school')+T(260,484,'college')+T(360,484,'2027','lr')},
+  technologies:()=>{
+    const tool=(x,r,k)=>`<g transform="translate(${x} 290) rotate(${r})">${k}</g>`,teeth=Array.from({length:8},(_,i)=>`L${137-i*13} 5L${130-i*13} 15`).join('');
+    return T(210,36,'one handle, a tool for every job','lr')+
+      tool(126,-112,'<path d="M0 -17H104C134 -17 152 -4 162 17H0Z" class="f-i"/>'+PL('M60 -8H92',3))+
+      tool(294,-66,'<path d="M0 -10H84V10H0Z" class="f-i"/><circle cx="116" cy="0" r="38" class="f-i"/><circle cx="116" cy="0" r="26" class="f-p"/>'+PL('M103 -8C107 -14 113 -16 119 -16',3,'s-i'))+
+      tool(126,114,`<path d="M0 -15H140Q150 -15 150 -5V15H143${teeth}L0 15Z" class="f-i"/>`)+
+      tool(294,64,'<path d="M0 -14H66V-3C66 6 84 6 84 -3V-14H112L130 -9H152V9H130L112 14H0Z" class="f-i"/>')+
+      '<rect x="84" y="254" width="252" height="72" rx="36" class="f-r"/>'+PL('M150 290H270',3)+'<circle cx="126" cy="290" r="8" class="f-p"/><circle cx="294" cy="290" r="8" class="f-p"/>'+
+      T(98,112,'languages & tools')+T(336,112,'llms & testing')+T(80,476,'ml & data')+T(346,476,'web & cloud')},
   'auto-checkout':()=>{let g=T(210,36,'every item in frame is converted into a total','lr');
     g+=`<rect x="40" y="66" width="340" height="172" fill="none" class="s-i" stroke-width="2.2"/><path d="M52 90V78H64M368 90V78H356M52 214V226H64M368 214V226H356" fill="none" class="s-i" stroke-width="2" stroke-opacity=".45"/>`;
     g+=B(88,120,24,6,'f-i')+`<polygon points="78,142 88,126 112,126 122,142" class="f-i"/>`+B(78,142,44,68,'f-i')+B(83,156,34,24,'f-p')+B(89,163,22,4,'f-i')+B(92,171,16,3,'f-i')+`<rect x="64" y="112" width="72" height="106" fill="none" class="s-r" stroke-width="2.2"/>`+B(64,94,54,18,'f-r')+T(91,107,'carton','lw xs');
     g+=B(201,116,18,10,'f-i')+B(203,126,14,16,'f-i')+`<polygon points="203,142 217,142 229,158 191,158" class="f-i"/>`+B(191,158,38,52,'f-i')+B(196,170,28,24,'f-p')+B(201,177,18,4,'f-i')+B(203,185,14,3,'f-i')+`<rect x="174" y="108" width="72" height="110" fill="none" class="s-r" stroke-width="2.2"/>`+B(174,90,52,18,'f-r')+T(200,103,'bottle','lw xs');
     g+=B(294,148,52,4,'f-i')+B(296,152,48,54,'f-i')+B(294,206,52,4,'f-i')+B(301,164,38,28,'f-p')+B(307,172,26,4,'f-i')+B(311,180,18,3,'f-i')+`<rect x="284" y="138" width="72" height="80" fill="none" class="s-r" stroke-width="2.2"/>`+B(284,120,40,18,'f-r')+T(304,133,'can','lw xs');
-    g+=A(210,242,210,268)+B(70,272,280,42,'f-r')+T(210,298,'YOLO11-s  ·  FastAPI','lw')+A(210,316,210,342);
-    g+=`<rect x="70" y="346" width="280" height="138" fill="none" class="s-i" stroke-width="2.2"/>`;
-    [['carton','$3.50',374,150],['bottle','$2.25',401,142],['can','$1.75',428,126]].forEach(([k,v,y,x1])=>{
-      g+=T(90,y,k,'','start')+`<line x1="${x1}" y1="${y-4}" x2="278" y2="${y-4}" class="s-i" stroke-width="1.6" stroke-dasharray="2 6" stroke-opacity=".55"/>`+T(330,y,v,'','end');
-    });
-    return g+B(70,444,280,40,'f-i')+T(90,469,'live total','lw','start')+T(330,469,'$7.50','lw','end')+T(210,514,'deployed on GCP with Docker and Terraform')},
+    g+=A(210,240,210,258)+B(40,262,340,38,'f-r')+T(210,286,'YOLO11-s  ·  FastAPI','lw')+A(120,302,120,318)+A(300,302,300,318);
+    const panel=x=>`<rect x="${x}" y="350" width="160" height="150" fill="none" class="s-i" stroke-width="2.2"/>`+B(x,462,160,38,'f-i');
+    g+=T(120,342,'the shopper sees')+T(300,342,'the manager sees')+panel(40)+panel(220);
+    [['carton','$3.50',380],['bottle','$2.25',410],['can','$1.75',440]].forEach(([k,v,y])=>g+=T(54,y,k,'','start')+T(186,y,v,'','end'));
+    g+=T(54,486,'live total','lw','start')+T(186,486,'$7.50','lw','end');
+    g+='<circle cx="239" cy="373" r="5" class="f-r"/>'+T(252,378,'kiosk online','','start')+[22,34,28,46,38,56,42].map((h,i)=>B(234+i*19.5,450-h,15,h,i===5?'f-r':'f-i')).join('');
+    return g+T(234,486,'to review','lw','start')+T(366,486,'3','lw','end')+T(210,532,'deployed on GCP with Docker and Terraform')},
   'bmo-inkling':()=>{let g=T(210,36,'a base model is tuned into a character','lr');
     g+=B(28,72,140,42,'f-i')+T(98,98,'inkling-2-base','lw')+A(170,93,190,93)+B(194,72,96,42,'f-r')+T(242,98,'SFT LoRA','lw')+A(292,93,312,93)+B(316,72,76,42,'f-r')+T(354,98,'DPO','lw');
     g+=`<path d="M354 116V146H108V178" fill="none" class="s-r" stroke-width="3" stroke-linejoin="miter" marker-end="url(#ah)"/>`;
@@ -84,19 +91,35 @@ const diagrams={
     g+=`<g opacity=".45"><rect x="216" y="246" width="176" height="64" fill="none" class="s-i" stroke-width="2" stroke-dasharray="6 5"/>`+T(304,274,'Hello! How can I','sm')+T(304,294,'assist you today?','sm')+`</g><g opacity=".55"><line x1="376" y1="254" x2="384" y2="262" class="s-i" stroke-width="2"/><line x1="384" y1="254" x2="376" y2="262" class="s-i" stroke-width="2"/></g>`;
     g+=B(216,328,176,82,'f-r')+`<polygon points="216,360 202,369 216,378" class="f-r"/>`+T(304,354,'Yay! Who wants','lw sm')+T(304,374,'to play video','lw sm')+T(304,394,'games?!','lw sm');
     return g+T(210,464,'interactive web frontend to chat')+T(210,488,'and test character accuracy')},
-  'financial-news-agent':()=>{let g=T(210,36,'a question is converted into a researched answer','lr')+B(110,70,200,48,'f-i')+T(210,100,'your question','lw')+A(210,120,210,168)+B(110,172,200,56,'f-r')+T(210,205,'claude agent','lw');
-    [['price',42],['news',134],['financials',226],['insiders',318]].forEach(([s,x],i)=>{g+=B(x,300,84,44,'f-i')+T(x+42,327,s,'lw')+A(210,230,x+42,296)+A(x+42,346,[160,190,230,260][i],396)});
-    return g+B(110,400,200,48,'f-i')+T(210,430,'live answer, streamed','lw')+T(210,496,'locked down with JWT auth and rate limits')},
-  'vision-transformer-research':()=>{let g=T(210,36,'models are tested until one can be trusted','lr')+T(40,96,'stratified 5-fold cross-validation','','start');
-    for(let i=0;i<5;i++)g+=B(40+i*70,108,64,34,i==2?'f-r':'f-i')+T(72+i*70,130,i==2?'test':'train','lw');
-    ['DINOv2','ViT','SwinV2','ResNet','YOLO'].forEach((s,i)=>{const y=190+i*42;g+=B(40,y,150,30,'f-i')+T(115,y+20,s,'lw')+A(192,y+15,264,y+15)});
-    return g+B(268,190,112,198,'f-r')+T(324,296,'ensemble','lw')+T(210,440,'about 92% sensitivity','lr')+T(210,462,'at a clinically relevant threshold')+T(210,490,'906 quality-controlled cases')},
-  'temperature-modelling':()=>{let g=T(210,36,'history is converted into a prediction','lr');
-    [['historical weather data','f-i'],['xgboost, tuned with 10-fold search','f-r'],['fastapi in docker','f-i'],['google cloud run','f-i'],['streamlit app','f-r']].forEach(([s,c],i)=>{const y=80+i*76;g+=B(70,y,280,44,c)+T(210,y+27,s,'lw')+(i<4?A(210,y+46,210,y+74):'')});
-    return g+T(210,490,'R² 0.991  ·  MAE 0.71')},
-  lotwatch:()=>{let g=T(210,36,'every spot is converted into a yes or no','lr');
-    [[100,[1,0,1,1,0,1]],[300,[0,1,1,0,1,0]]].forEach(([y,o])=>o.forEach((v,i)=>{const x=40+i*56;g+=`<rect x="${x}" y="${y}" width="56" height="84" fill="none" class="s-i" stroke-width="2"/>`+(v?B(x+8,y+10,40,64,'f-r')+B(x+14,y+(y<200?44:20),28,18,'f-p'):'')}));
-    return g+`<line x1="40" y1="240" x2="380" y2="240" class="s-i" stroke-width="3" stroke-dasharray="14 12" stroke-opacity=".5"/>`+B(100,430,220,46,'f-i')+T(210,459,'occupied: 7 of 12','lw')}
+  'financial-news-agent':()=>{
+    const by=(x,y,n,s)=>`<text x="${x}" y="${y}" class="lb"><tspan class="lr">${n}</tspan>&#160; ${s}</text>`;
+    const man=(x,c)=>`<circle cx="${x}" cy="374" r="13" class="${c}"/><path d="M${x-24} 424C${x-24} 382 ${x+24} 382 ${x+24} 424Z" class="${c}"/>`;
+    return T(210,36,'a question is converted into a researched answer','lr')+B(68,78,300,418,'f-i')+`<rect x="58" y="68" width="300" height="418" class="f-p s-i" stroke-width="2.4"/>`+
+      `<text x="208" y="112" text-anchor="middle" class="lb" style="font-size:22px">why is my stock down?</text>`+B(78,130,260,4,'f-i')+
+      PL('M80 156V256H194',2.4,'s-i')+PL('M90 176L112 190L130 180L152 214L168 206L190 240',4.5,'s-r')+by(80,284,1,'price')+
+      [118,118,118,118,118,70].map((w,i)=>B(222,158+i*17,w,7,'f-i')).join('')+by(222,284,2,'news')+
+      [[84,40],[108,62],[132,52],[156,84],[180,34]].map(([x,h],i)=>B(x,424-h,16,h,i==4?'f-r':'f-i')).join('')+by(80,454,3,'financials')+
+      man(250,'f-i')+man(312,'f-r')+by(222,454,4,'insiders');
+  },
+  'vision-transformer-research':()=>{
+    const grid=[-3,-2,-1,0,1,2,3].map(i=>`M${190+i*28} 80V300M80 ${190+i*28}H300`).join('');
+    return T(210,36,'models are tested until one can be trusted','lr')+PL('M272 272L340 340',26,'s-i')+`<circle cx="190" cy="190" r="108" class="f-p"/>`+
+      `<path d="M150 134C176 112 204 132 226 138C254 146 262 178 248 204C240 224 236 250 204 254C180 258 172 240 152 234C126 226 118 200 128 178C134 162 134 146 150 134Z" class="f-r"/><path d="M160 158C176 146 194 154 204 166C216 178 220 194 206 204C194 214 182 206 170 204C152 200 146 188 150 174C152 166 154 162 160 158Z" class="f-i"/>`+
+      `<clipPath id="lens"><circle cx="190" cy="190" r="108"/></clipPath><path d="${grid}" clip-path="url(#lens)" fill="none" style="stroke:var(--paper)" stroke-width="2"/><path d="${grid}" clip-path="url(#lens)" fill="none" class="s-i" stroke-width="1" stroke-opacity=".3"/>`+
+      `<circle cx="190" cy="190" r="108" fill="none" class="s-i" stroke-width="14"/>`+
+      T(210,412,'DINOv2, ViT, SwinV2, ResNet, YOLO')+T(210,446,'about 92% sensitivity','lr')+T(210,468,'at a clinically relevant threshold')+T(210,496,'906 quality-controlled cases')},
+  'temperature-modelling':()=>T(210,36,'history is converted into a prediction','lr')+
+    [['f-i',27,47],['f-p',22,42]].map(([c,w,r])=>`<rect x="${308-w}" y="${102-w}" width="${2*w}" height="330" rx="${w}" class="${c}"/><circle cx="308" cy="412" r="${r}" class="${c}"/>`).join('')+
+    `<circle cx="308" cy="412" r="32" class="f-r"/>`+B(298,190,20,210,'f-r')+[110,150,190,230,270,310,350].map(y=>PL(`M346 ${y}H${y%80==30?372:362}`,3,'s-i')).join('')+
+    PL('M44 312C66 312 70 236 94 236S122 330 146 330S174 214 198 214C214 214 216 236 226 232',5,'s-i')+PL('M226 232C240 226 246 190 276 190',5,'s-r','stroke-dasharray="0 11"')+
+    T(44,360,'history','','start')+T(236,172,'prediction','lr')+T(210,500,'R² 0.991  ·  MAE 0.71'),
+  lotwatch:()=>{
+    const lot=[1,0,1,1,0],X=i=>50+i*64;
+    let g=T(210,36,'every spot is converted into a yes or no','lr')+T(50,76,'the lot','','start')+PL('M50 88H370'+[0,1,2,3,4,5].map(i=>`M${X(i)} 88V196`).join(''),2.4,'s-i')+T(50,232,'just the edges','','start')+B(50,244,320,112,'f-i')+T(50,392,'taken?','','start');
+    lot.forEach((v,i)=>{const x=X(i)+32;
+      if(v)g+=B(x-22,106,44,70,'f-r')+B(x-15,118,30,19,'f-p')+PL(`M${x-22} 265h44v70h-44ZM${x-15} 277h30v19h-30Z`,2.4);
+      g+=`<rect x="${X(i)+3}" y="404" width="58" height="38" class="${v?'f-r s-r':'f-p s-i'}" stroke-width="2.4"/>`+T(x,428,v?'yes':'no',v?'lw':'')});
+    return g+T(210,486,'3 of 5 spaces taken')}
 };
 
 // The HTML is the source of chapter content. JavaScript only enhances its presentation.
@@ -108,6 +131,21 @@ let busy = false;
 
 function pageFromHash() {
   return Math.max(0, spreads.findIndex(page => '#' + page.id === location.hash));
+}
+
+// On laptops and desktops the home page is one fixed screen: shrink the text if the window is short,
+// then turn scrolling off, but only once everything fits.
+function fitHome() {
+  const root = document.documentElement, column = spreads[0].querySelector('.left'), body = column.firstElementChild;
+  root.classList.remove('fixed');
+  body.style.zoom = '';
+  if (current !== 0 || !window.matchMedia('(min-width:821px)').matches) return;
+  const space = getComputedStyle(column);
+  const room = window.innerHeight - parseFloat(space.paddingTop) - parseFloat(space.paddingBottom);
+  const fits = () => spreads[0].getBoundingClientRect().height <= window.innerHeight + 1;
+  // Text can wrap differently once shrunk, so step down until it really fits.
+  for (let scale = Math.min(1, room / body.getBoundingClientRect().height); !fits() && scale > .7; scale -= .01) body.style.zoom = scale;
+  root.classList.toggle('fixed', fits());
 }
 
 function render(index, focus = false) {
@@ -122,6 +160,7 @@ function render(index, focus = false) {
     illustration.innerHTML = markup.replaceAll('id="ah"', 'id="' + markerId + '"').replaceAll('url(#ah)', 'url(#' + markerId + ')');
   }
   current = index;
+  fitHome();
   // Start the incoming chapter at zero opacity before beginning its fade-in.
   if (book.classList.contains('out')) void page.offsetWidth;
   book.classList.remove('out');
@@ -180,3 +219,6 @@ window.addEventListener('popstate', () => go(pageFromHash()));
 window.addEventListener('hashchange', () => go(pageFromHash()));
 render(pageFromHash());
 book.classList.add('enhanced');
+fitHome();
+window.addEventListener('resize', fitHome);
+document.fonts?.ready.then(fitHome);
