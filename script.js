@@ -321,6 +321,9 @@ function go(index) {
     render(index, true);
   } else {
     busy = true;
+    // Hold the preview still while the page turns, so the chapter picks up exactly where it was.
+    clearTimeout(peekTimer);
+    if (peeked) stopPlate();
     book.classList.add('out');
     setTimeout(() => {
       render(index, true);

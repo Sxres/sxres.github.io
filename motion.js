@@ -1,6 +1,7 @@
 // Moving plates. Each plate is a function of time: draw(svg) returns a function that sets the picture at t seconds.
 // Previews on the contents page loop, starting from lead, when the plate first moves.
 // A chapter plays its plate once and stops at rest, when the drawing is complete.
+// From fade on, a preview is clearing itself to start again.
 // Plates without an entry here, and every plate under prefers-reduced-motion, stay as the still drawings in script.js.
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = v => { v = clamp(v); return v * v * (3 - 2 * v); };
@@ -100,7 +101,7 @@ const moving = {
 
   // The route lights up hold by hold: both start holds, then straight to the top.
   about: {
-    length: 4.4, lead: .25, rest: 2.3,
+    length: 4.4, lead: .25, rest: 2.3, fade: 4.1,
     draw(svg) {
       svg.insertAdjacentHTML('beforeend', '<g class="ring">' + K('O 0 0 58', 's-r', 3) + '</g>');
       const ring = svg.querySelector('.ring'), length = this.length, sketch = sketched(svg, this.rest);
@@ -124,7 +125,7 @@ const moving = {
 
   // A forward pass: each layer fires, its edges carry the signal, and the last node comes out red.
   education: {
-    length: 6.2, lead: .3, rest: 3.4,
+    length: 6.2, lead: .3, rest: 3.4, fade: 5.75,
     draw(svg) {
       const all = s => [...svg.querySelectorAll(s)], edges = all('.edges'), signals = all('.signal'), stages = all('.stage');
       const layers = all('.layer').map(g => [...g.querySelectorAll('.node')]), wires = [edges, signals].map(l => l.map(g => [...g.children]));
@@ -149,7 +150,7 @@ const moving = {
 
   // The tools snap out of the handle one at a time, then fold away.
   technologies: {
-    length: 6.6, lead: .35, rest: 2.6,
+    length: 6.6, lead: .35, rest: 2.6, fade: 5.5,
     draw(svg) {
       const tags = [...svg.querySelectorAll('.tag')], sketch = sketched(svg, this.rest);
       const tools = [...svg.querySelectorAll('.tool')].map(g => {
@@ -170,7 +171,7 @@ const moving = {
 
   // Someone types to BMO. The base model answers like any assistant; after tuning, BMO answers as BMO.
   'bmo-inkling': {
-    length: 10, lead: .55, rest: 8.2,
+    length: 10, lead: .55, rest: 8.2, fade: 9.6,
     draw(svg) {
       const $ = s => svg.querySelector(s), all = s => [...svg.querySelectorAll(s)];
       svg.insertAdjacentHTML('beforeend', '<rect class="caret f-i" y="197" width="2.4" height="18"/><g class="think">' + [97,106,115].map(x => B(x,242,5,5,'f-i')).join('') + '</g>');
@@ -210,7 +211,7 @@ const moving = {
 
   // The glass comes up to the lesion, which is then read in patches, once per model.
   'vision-transformer-research': {
-    length: 8.4, lead: .4, rest: 5.2,
+    length: 8.4, lead: .4, rest: 5.2, fade: 7.3,
     markup() {
       const spots = [[-300,-190,7],[-210,-250,5],[-120,-170,6],[40,-240,7],[180,-200,5],[300,-150,7],[-330,20,5],[-190,90,7],[210,30,6],[340,90,5],[-250,250,6],[-60,190,5],[90,150,7],[250,230,6],[60,300,5],[-150,-60,4],[140,-80,4]];
       // The same skin twice: small, as it is, and as the glass shows it.
@@ -256,7 +257,7 @@ const moving = {
 
   // The question is typed, then the four sources fill in one after another.
   'financial-news-agent': {
-    length: 7.8, lead: .3, rest: 4.6,
+    length: 7.8, lead: .3, rest: 4.6, fade: 7.4,
     draw(svg) {
       const $ = s => svg.querySelector(s), all = s => [...svg.querySelectorAll(s)];
       svg.insertAdjacentHTML('beforeend', '<rect class="caret f-i" y="93" width="2.6" height="23"/>');
@@ -288,7 +289,7 @@ const moving = {
 
   // Cars come and go; the edge view and the answers below follow them.
   lotwatch: {
-    length: 8, lead: .45, rest: 5.4,
+    length: 8, lead: .45, rest: 5.4, fade: 7,
     markup() {
       const each = f => spaces.map(f).join('');
       return '<defs><clipPath id="lot"><rect x="50" y="89" width="320" height="112"/></clipPath><clipPath id="edges"><rect x="50" y="245" width="320" height="110"/></clipPath></defs>' +
@@ -321,7 +322,7 @@ const moving = {
 
   // The mercury follows the line: up and down through the history, then on to the predicted value.
   'temperature-modelling': {
-    length: 6.6, lead: .3, rest: 4.1,
+    length: 6.6, lead: .3, rest: 4.1, fade: 6,
     draw(svg) {
       const $ = s => svg.querySelector(s), length = this.length, before = $('.past'), after = $('.future'), sketch = sketched(svg, this.rest);
       const points = [past, forecast].flatMap(d => along(d, 80)).map(([x, y]) => ({x, y}));
@@ -347,7 +348,7 @@ const moving = {
   // Swipe, recognize, charge. The blurred can is still charged, but its frame goes to the manager,
   // whose answer goes back into training. Same flow as backend/app/streams.py and the review queue.
   'auto-checkout': {
-    length: 10.6, lead: .2, rest: 8.5,
+    length: 10.6, lead: .2, rest: 8.5, fade: 10.1,
     markup() {
       const item = (...spec) => `<g class="item">${spotted(...spec)}</g>`, at = (x, ...spec) => `<g transform="translate(${x} 0)">${spotted(...spec)}</g>`;
       return '<defs><clipPath id="swipe-view"><rect x="42" y="68" width="336" height="168"/></clipPath></defs>' +
@@ -404,17 +405,25 @@ const moving = {
   }
 };
 
+// Where each preview was when it stopped. Pointing at it again within a few seconds, or opening its chapter,
+// carries on from there. Later than that, or once it was clearing itself, it starts from the beginning.
+const left = {}, remember = 5000;
+function resume(id) {
+  const spot = left[id];
+  delete left[id];
+  if (spot && performance.now() - spot.at < remember && spot.clock < (moving[id].fade ?? moving[id].length)) return spot.clock;
+}
+
 // One plate plays at a time. Starting another, or leaving the page, stops it.
 let stopPlate = () => {};
 function playPlate(holder, id, preview = false) {
   stopPlate();
-  stopPlate = () => {};
   const plate = moving[id];
   if (!plate || reducedMotion.matches) return;
   const svg = holder.querySelector('svg');
   const draw = svg.drawPlate ||= plate.draw(svg);
   const last = preview ? plate.length : plate.rest ?? plate.length;
-  let clock = preview ? plate.lead - .08 : 0, before, frame;
+  let clock = Math.min(last, resume(id) ?? (preview ? plate.lead - .08 : 0)), before, frame;
   const tick = now => {
     clock += Math.min(.1, (now - (before ?? now)) / 1000);
     before = now;
@@ -424,5 +433,10 @@ function playPlate(holder, id, preview = false) {
   };
   draw(clock);
   frame = requestAnimationFrame(tick);
-  stopPlate = () => { cancelAnimationFrame(frame); if (!preview) draw(last); };
+  stopPlate = () => {
+    stopPlate = () => {};
+    cancelAnimationFrame(frame);
+    if (preview) left[id] = {clock, at: performance.now()};
+    else draw(last);
+  };
 }
