@@ -1,4 +1,4 @@
-:root{--paper:#cdd1ca;--ink:#171717;--red:#d4402b;--desk:#2a2a29;--edge:#e2e5de;
+:root{--gap:6px;--paper:#cdd1ca;--ink:#171717;--red:#d4402b;--desk:#2a2a29;--edge:#e2e5de;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#2c2e2c;--ink:#e7e3d6;--red:#ef5a42;--desk:#111;--edge:#3a3c3a}}
 :root[data-theme="dark"]{--paper:#2c2e2c;--ink:#e7e3d6;--red:#ef5a42;--desk:#111;--edge:#3a3c3a}
@@ -29,37 +29,78 @@ h1,h2{font-size:15px;font-weight:700;text-align:center;letter-spacing:.08em;text
 .links{text-align:center;margin-top:26px;font-size:15px}.links a{color:inherit}.links a:hover,.links a:focus-visible{color:var(--red)}
 .pg p a{color:inherit;text-underline-offset:3px}.pg p a:hover,.pg p a:focus-visible{color:var(--red)}
 .sub{text-align:center;font-style:italic;margin:0 0 24px;font-size:16px}
-p{font-size:16px;line-height:1.46;text-align:justify;hyphens:auto;margin:0}
+p{font-size:16px;line-height:1.46;text-align:justify;hyphens:auto;hyphenate-limit-chars:9 4 5;text-wrap:pretty;margin:0}
 p+p{margin-top:.75em}
 .toc{list-style:none;margin:0;padding:0}
 .toc a,.back{font:inherit;color:inherit;text-decoration:none}
 .toc a{display:flex;align-items:baseline;gap:8px;width:100%;padding:7px 0;text-align:left;font-size:17px}
-.toc i{flex:1;border-bottom:1.6px dotted currentColor;opacity:.55;transform:translateY(-3px)}
+/* Dotted leaders. --gap is the distance between dots. Each line of dots spans its whole row and is clipped to the
+   space between the name and the page number, so the dots line up in columns from row to row. */
+.toc a,.key div{position:relative}
+.toc i,.key i{flex:1;min-width:14px;opacity:.6;clip-path:inset(-4px 0)}
+.toc i::before,.key i::before{content:"";position:absolute;left:0;right:0;height:2px;margin-top:-3px;background:radial-gradient(circle,currentColor 1px,transparent 1.3px) 0 0/var(--gap) 2px repeat-x}
+.toc em{font-size:.82em;opacity:.72}
 .toc a:hover span,.toc a:focus-visible span,.back:hover,.back:focus-visible{color:var(--red);text-decoration:underline}
 .back{display:block;margin-top:28px;padding:0;font-style:italic;font-size:16px}
 svg{width:100%;max-width:380px;height:auto;display:block}
 .lb{font:700 14.5px "Jost",Futura,"Helvetica Neue",Arial,sans-serif;letter-spacing:.01em;fill:var(--ink)}
 .lb.sm{font-size:13px}.lb.xs{font-size:11.5px}
-.lr{fill:var(--red)}.lw{fill:var(--paper)}.hl{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
+.lr{fill:var(--red)}.hl{paint-order:stroke;stroke:var(--paper);stroke-width:5px;stroke-linejoin:round}
 .f-i{fill:var(--ink)}.f-r{fill:var(--red)}.f-p{fill:var(--paper)}
 .s-i{stroke:var(--ink)}.s-r{stroke:var(--red)}
 .cell{fill:none;stroke:var(--ink);stroke-opacity:.3}
+/* The key: facts about a project, set like the contents page. */
+.key{margin:0 0 20px;font-size:16px;line-height:1.4}
+.key div{display:flex;align-items:baseline;gap:8px;padding:3px 0}
+.key dt{flex:1 0 auto;display:flex;align-items:baseline;gap:8px;font-weight:700}
+.key dd{margin:0;text-align:right;text-wrap:balance}
+.key a{color:inherit;text-underline-offset:3px}.key a:hover,.key a:focus-visible{color:var(--red)}
+.nb{white-space:nowrap}
+.inner p:not(.sub,.credit){text-align:left;hyphens:manual}
+/* Moving plates */
+.right .body{position:relative}
+.peek{position:absolute;inset:24px 54px 46px 60px;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .55s ease;pointer-events:none}
+.peek svg{max-height:100%}
+#contents .illustration{transition:opacity .55s ease}
+.peeking .illustration{opacity:0}.peek.in{opacity:1}
+.out .peek.in{opacity:0;transition-duration:.38s}.out#bk #contents .illustration{transition-duration:.38s}
 @media (prefers-reduced-motion:reduce){.body,.num{transition:none}}
-/* Home page fits one screen on laptops: --k is the spare height, 0 on short windows up to 312.5px (full spacing). */
+/* Laptops and desktops: the spread fills the window. Everything is measured in --u, which is about 1px on a
+   laptop and grows with the window, so text, titles and plates keep their proportions. To make it all bigger or
+   smaller, change .75. */
 @media (min-width:821px){
-#contents{--k:clamp(0px,calc((100svh - 630px)*1.1),312.5px)}
-#contents .pg{padding-top:calc(24px + var(--k)*.1024);padding-bottom:calc(46px + var(--k)*.1216)}
-#contents :is(.num,.credit){bottom:calc(16px + var(--k)*.0576)}
-#contents h1{font-size:calc(22px + var(--k)*.0128);margin-bottom:calc(3px + var(--k)*.016)}
-#contents .sub{margin-bottom:calc(9px + var(--k)*.048)}
-#contents p:not(.sub,.links){font-size:calc(15px + var(--k)*.0032);line-height:calc(21px + var(--k)*.007552)}
-#contents .toc-heading{margin:calc(9px + var(--k)*.0544) 0 calc(2px + var(--k)*.0192)}
-#contents .toc a{font-size:calc(14.5px + var(--k)*.008);padding:calc(1px + var(--k)*.0192) 0}
-#contents .links{margin-top:calc(9px + var(--k)*.0544)}
+.book{--u:clamp(.88px,min(100vw/1200,100svh/720)*.75,1.4px);max-width:calc(1540*var(--u))}
+.pg{padding:calc(36*var(--u)) calc(56*var(--u)) calc(68*var(--u))}
+.enhanced .pg{display:flex;align-items:center;justify-content:center}
+.left .body{width:100%;max-width:calc(560*var(--u))}
+.right svg{width:min(100%,calc(448*var(--u)));max-width:none}
+#contents .illustration svg{width:min(100%,calc(480*var(--u)))}
+.peek{inset:calc(36*var(--u)) calc(56*var(--u)) calc(68*var(--u))}
+.num{bottom:calc(26*var(--u));font-size:calc(15*var(--u))}
+/* Page numbers sit under the left edge of the text and the right edge of the plate. --fit is set when the home page is shrunk. */
+.left .num{left:max(56*var(--u),50% - 280*var(--u)*var(--fit,1))}.right .num{right:max(56*var(--u),50% - 224*var(--u))}
+/* The home plate is larger, and its drawing stops 1.86% short of its box. */
+#contents .right .num{right:max(56*var(--u) + (100% - 112*var(--u))*.0186,50% - 231.1*var(--u))}
+.credit{bottom:calc(27*var(--u));font-size:calc(12*var(--u))}
+.inner h2{font-size:calc(31*var(--u));line-height:1.12;letter-spacing:.05em;margin-bottom:calc(8*var(--u));text-wrap:balance}
+.sub{font-size:calc(17*var(--u));margin-bottom:calc(24*var(--u))}
+p{font-size:calc(17.5*var(--u));line-height:1.48}
+.inner :is(.sub,.key)+p{font-size:calc(19.5*var(--u));line-height:1.44}
+#technologies p:not(.sub){font-size:calc(18*var(--u));line-height:1.46}
+.key{font-size:calc(16.5*var(--u));margin-bottom:calc(22*var(--u))}
+.key div{padding:calc(2.5*var(--u)) 0}
+.back{font-size:calc(17*var(--u));margin-top:calc(24*var(--u))}
+#contents .pg{padding-top:calc(24*var(--u));padding-bottom:calc(56*var(--u))}
+#contents h1{font-size:calc(34*var(--u));line-height:1.1;margin-bottom:calc(4*var(--u))}
+#contents .sub{margin-bottom:calc(16*var(--u))}
+#contents p:not(.sub,.links){font-size:calc(18*var(--u));line-height:1.44}
+#contents .toc-heading{font-size:calc(17*var(--u));line-height:1.35;margin:calc(15*var(--u)) 0 calc(1*var(--u))}
+/* Chapter names are large; the space between them gives way first when the window is short. */
+#contents .toc a{font-size:calc(20.5*var(--u));line-height:1.28;padding:clamp(0px,(100svh - 745*var(--u))/24,4*var(--u)) 0}
+#contents .links{font-size:calc(17*var(--u));margin-top:calc(16*var(--u))}
 }
-/* Narrower columns wrap the intro onto more lines, so start tightening sooner. */
-@media (min-width:821px) and (max-width:1179px){#contents{--k:clamp(0px,calc((100svh - 690px)*1.07),312.5px)}}
-@media (min-width:821px) and (max-width:959px){#contents{--k:clamp(0px,calc((100svh - 720px)*1.07),312.5px)}}
+/* Too narrow for a name, a note and a page number on one line. */
+@media (min-width:821px) and (max-width:1040px){.toc em{display:none}}
 @media (max-width:820px){
 .enhanced .book{display:flex;flex-direction:column;padding-bottom:84px}
 .book[hidden]{display:none}
@@ -70,8 +111,16 @@ svg{width:100%;max-width:380px;height:auto;display:block}
 .right svg{max-width:340px;margin:0 auto}
 .credit{padding:0 60px;font-size:11.5px}
 .book.inner{padding:36px 26px 84px}
+.big h1{font-size:30px;line-height:1.15}
+.toc a{font-size:18px}
+.toc a{flex-wrap:wrap;row-gap:0}.toc em{order:1;flex-basis:100%}
+.inner h2{font-size:25px;line-height:1.15;letter-spacing:.05em;margin-bottom:10px;text-wrap:balance}
+.sub{margin-bottom:20px}
 .book.inner .pg,.book.inner .body{display:contents}
 .book.inner h2,.book.inner .sub{order:0}
+.book.inner .key{order:2;margin:18px 0}
+.key dt{flex:0 0 78px}.key i{display:none}.key dd{text-align:left;text-wrap:wrap}
 .book.inner .right svg{order:1;align-self:center;margin:6px auto 0}
+.peek{display:none}
 .book.inner .body>p:not(.sub),.book.inner .back{order:3}
 }
